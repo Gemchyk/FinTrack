@@ -11,7 +11,13 @@ export const options = [
   { value: 'Other', label: 'Other' },
 ];
 
-export default function CategorySelect({ value, onChange, customOptions }) {
+interface Props {
+  value: string;
+  onChange: (value: string) => void;
+  customOptions?: typeof options;
+}
+
+export default function CategorySelect({ value, onChange, customOptions }: Props) {
   const { t } = useTranslation();
 
   const finalOprions = customOptions || options;

@@ -1,7 +1,8 @@
 import { Navigate, Outlet } from "react-router";
 
 
-function isTokenExpired(token) {
+function isTokenExpired(token: string | null) {
+    if (!token) return true;
     try {
       // The payload is base64url: atob throws on its '-' and '_' without this mapping
       const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');

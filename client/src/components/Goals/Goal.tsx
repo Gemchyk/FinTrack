@@ -5,7 +5,7 @@ import PiePart from './PiePart';
 import './Goal.scss'
 import { useTranslation } from 'react-i18next';
 
-function Goal({ month }) {
+function Goal({ month }: { month: string }) {
 
     const {t} = useTranslation();
 

@@ -2,10 +2,11 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import Toggle from './Toggle';
 import styles from './PreferenceToggles.module.scss';
-import { ThemeContext } from '../../context/ThemeContext.jsx';
+import { ThemeContext } from '../../context/ThemeContext';
+import type { Lang } from '../../../../shared/api-types';
 
 // onLangChange: on the profile page the choice is also saved to the account
-function PreferenceToggles({ onLangChange }) {
+function PreferenceToggles({ onLangChange }: { onLangChange?: (lang: Lang) => void }) {
   const { i18n } = useTranslation();
   const { theme, toggleTheme } = useContext(ThemeContext);
   const currentLang = i18n.resolvedLanguage;

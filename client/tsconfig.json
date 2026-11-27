@@ -6,9 +6,6 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,
-    // Existing .js/.jsx keep working unchecked; files are moved to .ts/.tsx as the plan rewrites them
-    "allowJs": true,
-    "checkJs": false,
     // Vite builds with esbuild; tsc only checks types
     "noEmit": true,
     "isolatedModules": true,

@@ -1,8 +1,10 @@
 import React, { createContext, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 
-export const ThemeContext = createContext();
+// The default only matters outside ThemeProvider, and main.tsx wraps the whole app in it
+export const ThemeContext = createContext({ theme: 'light', toggleTheme: () => {} });
 
-export const ThemeProvider = ({ children }) => {
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const getInitialTheme = () => {
     const saved = localStorage.getItem('theme');
     if (saved) return saved;

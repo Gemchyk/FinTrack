@@ -1,7 +1,13 @@
 import React from 'react';
 import styles from './Toggle.module.scss';
 
-const Toggle = ({ checked, onChange, variant = 'lang' }) => {
+interface Props {
+  checked: boolean;
+  onChange: () => void;
+  variant?: 'lang' | 'theme';
+}
+
+const Toggle = ({ checked, onChange, variant = 'lang' }: Props) => {
   return (
     <label className={`${styles.toggle} ${styles[variant]}`}>
       <input

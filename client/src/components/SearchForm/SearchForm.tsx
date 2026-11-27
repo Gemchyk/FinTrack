@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import type { ChangeEvent } from 'react';
 import { useState } from 'react';
 import './SearchForm.scss'
 import { useDispatch } from 'react-redux';
@@ -20,7 +21,7 @@ const SearchForm = () => {
         dispatch(searchCategories(""))
     }
 
-    const handleChange = (e) => {
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         const newValue = e.target.value;
         setInputValue(e.target.value);
         deboncedSearch(newValue);
@@ -28,7 +29,7 @@ const SearchForm = () => {
 
     // useMemo with real deps: the linter checks them, unlike a debounce passed to useCallback
     const deboncedSearch = useMemo(
-        () => debounce(value => {
+        () => debounce((value: string) => {
             dispatch(searchCategories(value));
         }, 200),
         [dispatch]

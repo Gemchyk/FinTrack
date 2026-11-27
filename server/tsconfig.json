@@ -4,8 +4,6 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
-    "allowJs": true,
-    "checkJs": false,
     "noEmit": true,
     // Node runs .ts directly by stripping types: only erasable syntax, .ts extensions in imports,
     // and type-only imports marked with `import type` so Node does not try to load them
@@ -15,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["**/*.ts", "**/*.js", "../shared"]
+  "include": ["**/*.ts", "../shared"]
 }
