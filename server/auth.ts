@@ -145,7 +145,7 @@ authRouter.post('/signin', authLimiter, async (req, res) => {
   // Only after the right password, so it reveals nothing about other people's addresses
   if (!user.email_verified_at) return fail(res, 403, 'Email not verified');
 
-  const token = jwt.sign({ tv: user.token_version }, env.SECRET_KEY, { subject: user.id, expiresIn: '2h' });
+  const token = jwt.sign({ tv: user.token_version }, env.SECRET_KEY, { subject: user.id, expiresIn: '7d' });
   res.json({ token });
 });
 
@@ -226,7 +226,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
   next();
 }
 
-// Currency and language come from here, not from the JWT: a token would keep the old values for two hours
+// Currency and language come from here, not from the JWT: a token would keep the old values for a week
 authRouter.get('/me', requireAuth, (_req, res) => {
   const { name, email, currency, lang, monthlyReport } = currentUser(res);
   const body: Me = { name, email, currency, lang, monthlyReport };
