@@ -4,6 +4,9 @@ import type { SerializedError } from '@reduxjs/toolkit';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5050';
 
+// ponytail: keeps the free Render instance awake only while a tab is open; replace with a cron-job.org ping of GET /
+setInterval(() => fetch(BASE_URL).catch(() => {}), 10 * 60 * 1000);
+
 // A full page load drops Redux and the RTK Query cache, so nothing of this account stays on screen
 export function logout(): void {
   localStorage.removeItem('token');
