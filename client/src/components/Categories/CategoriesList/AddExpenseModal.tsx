@@ -18,7 +18,6 @@ interface Props {
   onClose: () => void;
 }
 
-// No check against the balance: on the 1st it is zero, and an overspent month is shown in red instead
 const AddExpenseModal = ({ categoryId, editingExpense, onClose }: Props) => {
   const { t } = useTranslation();
   const categories = useCategoriesQuery(undefined, { skip: Boolean(categoryId) }).data ?? [];

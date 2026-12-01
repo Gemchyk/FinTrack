@@ -8,7 +8,6 @@ import { errorKey } from '../../store/api';
 import { currentMonth } from '../../dates';
 import { useMoney } from '../../money';
 
-// The balance is this month's income minus its expenses. There is no "Remove": money leaves only as an expense
 function BalanceCardAndCourse() {
   const { t } = useTranslation();
   const { format } = useMoney();
@@ -28,7 +27,6 @@ function BalanceCardAndCourse() {
             {isLoading ? (
               <div className="total-sum">{t("Loading...")}</div>
             ) : (
-            // An overspent month shows in red; it is information, not an error
             <div className={data && data.balance < 0 ? 'total-sum text-danger' : 'total-sum'}>
               {data ? format(data.balance) : '—'}
             </div>

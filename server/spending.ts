@@ -75,15 +75,16 @@ function parseCategoryInput(body: unknown, currency: string): CategoryInput | st
   return { name: cleanName, iconName: cleanIcon, goal: cleanGoal };
 }
 
+// Income and expenses of the month itself; the balance takes every earlier month too, so what is left carries over
 async function monthTotals(userId: string, [first, next]: [string, string]) {
   const { rows } = await pool.query<Omit<MonthTotals, 'month'> & { uncategorized: number }>(
-    `SELECT COALESCE(SUM(amount) FILTER (WHERE type = 'Income'), 0) AS income,
-            COALESCE(SUM(amount) FILTER (WHERE type = 'Expense'), 0) AS expense,
+    `SELECT COALESCE(SUM(amount) FILTER (WHERE type = 'Income' AND date >= $2), 0) AS income,
+            COALESCE(SUM(amount) FILTER (WHERE type = 'Expense' AND date >= $2), 0) AS expense,
             -- Computed in SQL: subtracting the two floats in JS would print 799.4999999999999
             COALESCE(SUM(CASE WHEN type = 'Income' THEN amount ELSE -amount END), 0) AS balance,
-            COALESCE(SUM(amount) FILTER (WHERE type = 'Expense' AND category_id IS NULL), 0) AS uncategorized
+            COALESCE(SUM(amount) FILTER (WHERE type = 'Expense' AND category_id IS NULL AND date >= $2), 0) AS uncategorized
        FROM transactions
-      WHERE user_id = $1 AND date >= $2 AND date < $3`,
+      WHERE user_id = $1 AND date < $3`,
     [userId, first, next],
   );
   return rows[0];

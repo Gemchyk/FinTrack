@@ -8,7 +8,6 @@ import { useBalanceQuery } from '../Balance/balanceApi';
 import { currentMonth } from '../../dates';
 import { useMoney } from '../../money';
 
-// Top of Overview: this month's balance with its income and expenses, and the actions used most
 function TotalBalance() {
   const { t, i18n } = useTranslation();
   const { format } = useMoney();
@@ -20,7 +19,6 @@ function TotalBalance() {
   return (
     <section className={styles.hero}>
       <p className={styles.month}>{monthName}</p>
-      {/* Spending more than came in this month is shown, not prevented */}
       <p className={totals && totals.balance < 0 ? `${styles.balance} ${styles.negative}` : styles.balance}>
         {show(totals?.balance)}
       </p>
