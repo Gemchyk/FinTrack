@@ -52,6 +52,13 @@
     color: white;
 }
 
+.form-btn-secondary{
+    margin-top: 12px;
+    border: 1px solid var(--Primary-color, #299D91);
+    background: none;
+    color: var(--Primary-color, #299D91);
+}
+
 .form-message{
     color: var(--color-text-primary);
 }

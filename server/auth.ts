@@ -60,6 +60,10 @@ function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex');
 }
 
+function signToken(userId: string, tokenVersion: number): string {
+  return jwt.sign({ tv: tokenVersion }, env.SECRET_KEY, { subject: userId, expiresIn: '7d' });
+}
+
 // Only the hash is stored, so a copy of the database cannot open the links
 async function sendLink(
   db: Pool | PoolClient,
@@ -145,8 +149,16 @@ authRouter.post('/signin', authLimiter, async (req, res) => {
   // Only after the right password, so it reveals nothing about other people's addresses
   if (!user.email_verified_at) return fail(res, 403, 'Email not verified');
 
-  const token = jwt.sign({ tv: user.token_version }, env.SECRET_KEY, { subject: user.id, expiresIn: '7d' });
-  res.json({ token });
+  res.json({ token: signToken(user.id, user.token_version) });
+});
+
+authRouter.post('/demo', authLimiter, async (_req, res) => {
+  const { rows } = await pool.query<{ id: string; token_version: number }>(
+    'SELECT id, token_version FROM users WHERE email = $1',
+    [normalizeEmail(env.DEMO_EMAIL)],
+  );
+  if (!rows[0]) return fail(res, 404, 'Demo is not available');
+  res.json({ token: signToken(rows[0].id, rows[0].token_version) });
 });
 
 // Answers without a session: on iPhone the link opens in Safari, not in the installed app, so the user

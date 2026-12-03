@@ -111,6 +111,7 @@
       "toSignup": "Create an account",
       "toForgot": "Forgot your password?",
       "toSignin": "Back to sign in",
+      "tryDemo": "Try demo",
       "wrongCredentials": "Wrong email or password",
       "notVerified": "Confirm your email first: open the link from our email.",
       "resend": "Send the link again",

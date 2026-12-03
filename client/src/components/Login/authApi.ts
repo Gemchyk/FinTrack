@@ -1,8 +1,7 @@
 import { api } from '../../store/api';
 import type { SigninInput, SigninResponse, SignupInput } from '../../../../shared/api-types';
 
-// Only signin returns a session. store/api.ts looks for the name 'signin': its 401 is a wrong password,
-// not an expired session
+// store/api.ts looks for the name 'signin': its 401 is a wrong password, not an expired session
 const authApi = api.injectEndpoints({
   endpoints: (build) => ({
     signup: build.mutation<void, SignupInput>({
@@ -10,6 +9,9 @@ const authApi = api.injectEndpoints({
     }),
     signin: build.mutation<SigninResponse, SigninInput>({
       query: (body) => ({ url: '/signin', method: 'POST', body }),
+    }),
+    demo: build.mutation<SigninResponse, void>({
+      query: () => ({ url: '/demo', method: 'POST' }),
     }),
     verifyEmail: build.mutation<void, string>({
       query: (token) => ({ url: '/verify-email', method: 'POST', body: { token } }),
@@ -29,6 +31,7 @@ const authApi = api.injectEndpoints({
 export const {
   useSignupMutation,
   useSigninMutation,
+  useDemoMutation,
   useVerifyEmailMutation,
   useResendVerificationMutation,
   useForgotPasswordMutation,

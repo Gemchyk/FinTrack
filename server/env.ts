@@ -45,4 +45,5 @@ export const env = {
   MAIL_TO_CONSOLE,
   RESEND_API_KEY: process.env.RESEND_API_KEY ?? '',
   MAIL_FROM: process.env.MAIL_FROM ?? '',
+  DEMO_EMAIL: process.env.DEMO_EMAIL ?? '',
 };
